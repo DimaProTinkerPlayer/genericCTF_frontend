@@ -248,6 +248,8 @@ document.getElementById("delete-event").addEventListener("click", async () => {
 /* ---------- start ---------- */
 
 async function refreshAll() {
+  // після старту бекенд не дає видалити змагання (409): його розв'язки вже в скорборді
+  document.getElementById("delete-event").disabled = hasStarted();
   await loadChallenges();
   await Promise.all([loadScoreboard(), canManage() ? loadCandidates() : null]);
 }

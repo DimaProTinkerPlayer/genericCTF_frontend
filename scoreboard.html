@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GenericCTF :: скорборд</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <canvas id="matrix" aria-hidden="true"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+        <main class="terminal">
+            <nav id="nav" class="topnav" aria-label="Навігація">
+            </nav>
+            <header class="page-head">
+                <h1 class="glitch" data-text="sort -rn /etc/legion">sort -rn /etc/legion</h1>
+                <p class="subtitle">
+                    Бали = XP задачі + бонус за first blood. Адміни й автори власних задач не рахуються: знати флаг заздалегідь — це не скіл, це інсайдерська торгівля.
+                </p>
+            </header>
+            <section class="console" aria-live="polite">
+                <div class="console-bar">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="console-title">root@mainframe:~# ./scoreboard</span>
+                </div>
+                <pre id="log" class="log"></pre>
+            </section>
+            <form id="scope" class="filters">
+                <label>
+                    &gt; рейтинг
+                    <select name="event">
+                        <option value="">весь легіон (практика + усі CTF)</option>
+                    </select>
+                </label>
+            </form>
+            <section class="panel">
+                <h2 id="heading">&gt;&gt; ЗАЛ СЛАВИ <span id="count"></span></h2>
+                <table class="scoreboard">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>codename</th>
+                            <th>XP</th>
+                            <th>задач</th>
+                            <th>first blood</th>
+                            <th>останній злам</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows">
+                    </tbody>
+                </table>
+                <nav class="pager">
+                    <button type="button" id="prev" disabled>&lt;&lt; вище</button>
+                    <button type="button" id="next" disabled>нижче &gt;&gt;</button>
+                </nav>
+            </section>
+            <footer class="footer">
+                <p id="opsec"></p>
+                <p>Нікнейми тут публічні. Справжні імена — ні. Так і задумано.</p>
+            </footer>
+        </main>
+        <script src="config.js"></script>
+        <script src="common.js"></script>
+        <script src="scoreboard.js"></script>
+    </body>
+</html>

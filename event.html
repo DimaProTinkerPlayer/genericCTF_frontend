@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GenericCTF :: змагання</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <canvas id="matrix" aria-hidden="true"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+        <main class="terminal">
+            <nav id="nav" class="topnav" aria-label="Навігація">
+            </nav>
+            <header class="page-head">
+                <h1 id="title" class="glitch" data-text="loading...">loading...</h1>
+                <p id="phase" class="phase-big"></p>
+                <p id="dates" class="subtitle"></p>
+                <p id="description" class="subtitle"></p>
+            </header>
+            <section class="console" aria-live="polite">
+                <div class="console-bar">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="console-title">root@ctf:~# tail -f /var/log/ctf.log</span>
+                </div>
+                <pre id="log" class="log"></pre>
+            </section>
+            <section class="results">
+                <h2>&gt;&gt; ЗАДАЧІ ЗМАГАННЯ <span id="challenge-count"></span></h2>
+                <p id="challenge-hint" class="subtitle small"></p>
+                <ul id="challenges" class="challenges">
+                </ul>
+            </section>
+            <section class="panel">
+                <h2>&gt;&gt; СКОРБОРД ЗМАГАННЯ</h2>
+                <table class="scoreboard">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>codename</th>
+                            <th>XP</th>
+                            <th>задач</th>
+                            <th>first blood</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scoreboard">
+                    </tbody>
+                </table>
+                <p class="hint"><a id="scoreboard-link" href="scoreboard.html">Повний скорборд →</a></p>
+            </section>
+            <section id="manage" class="panel admin" hidden>
+                <h2>&gt;&gt; ПУЛЬТ ОРГАНІЗАТОРА</h2>
+                <p class="subtitle small">Склад задач можна змінювати лише до старту. Після старту — тільки дивитися і пити каву.</p>
+                <form id="add-form" class="form form-inline" novalidate>
+                    <label>
+                        &gt; додати задачу
+                        <select name="challenge"></select>
+                        <span class="field-error" data-error-for="challenge"></span>
+                    </label>
+                    <button type="submit">ДОДАТИ</button>
+                </form>
+                <h2>&gt;&gt; РЕДАГУВАТИ ЗМАГАННЯ</h2>
+                <form id="edit-form" class="form form-grid" novalidate>
+                    <label>
+                        &gt; назва
+                        <input name="title" maxlength="128" required>
+                        <span class="field-error" data-error-for="title"></span>
+                    </label>
+                    <label>
+                        &gt; discord webhook
+                        <input name="discord_webhook" maxlength="255" autocomplete="off">
+                        <span class="field-error" data-error-for="discord_webhook"></span>
+                    </label>
+                    <label>
+                        &gt; старт
+                        <input name="start" type="datetime-local">
+                        <span class="field-error" data-error-for="start"></span>
+                    </label>
+                    <label>
+                        &gt; кінець
+                        <input name="end" type="datetime-local">
+                        <span class="field-error" data-error-for="end"></span>
+                    </label>
+                    <label class="wide">
+                        &gt; опис
+                        <textarea name="description" rows="2"></textarea>
+                        <span class="field-error" data-error-for="description"></span>
+                    </label>
+                    <button type="submit" class="wide">ЗБЕРЕГТИ</button>
+                </form>
+                <button id="delete-event" type="button" class="danger">Стерти змагання (rm -rf ctf/)</button>
+            </section>
+            <footer class="footer">
+                <p id="opsec"></p>
+                <p><a href="events.html">← до всіх змагань</a></p>
+            </footer>
+        </main>
+        <script src="config.js"></script>
+        <script src="common.js"></script>
+        <script src="event.js"></script>
+    </body>
+</html>

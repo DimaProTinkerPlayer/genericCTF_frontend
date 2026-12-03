@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GenericCTF :: змагання</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <canvas id="matrix" aria-hidden="true"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+        <main class="terminal">
+            <nav id="nav" class="topnav" aria-label="Навігація">
+            </nav>
+            <header class="page-head">
+                <h1 class="glitch" data-text="./ctf --list">./ctf --list</h1>
+                <p class="subtitle">Змагання: обмежений час, приватні задачі, окремий скорборд і нуль сну.</p>
+            </header>
+            <section class="console" aria-live="polite">
+                <div class="console-bar">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="console-title">root@mainframe:~# watch -n1 ./ctf --list</span>
+                </div>
+                <pre id="log" class="log"></pre>
+            </section>
+            <section class="results">
+                <h2>&gt;&gt; ЗМАГАННЯ <span id="count"></span></h2>
+                <ul id="events" class="challenges">
+                </ul>
+            </section>
+            <section id="create" class="panel" hidden>
+                <h2>&gt;&gt; ОРГАНІЗУВАТИ СВІЙ CTF</h2>
+                <p class="subtitle small">Старт має бути в майбутньому: машину часу ще не завезли.</p>
+                <form id="event-form" class="form form-grid" novalidate>
+                    <label>
+                        &gt; назва
+                        <input name="title" maxlength="128" placeholder="MohylaCTF" required>
+                        <span class="field-error" data-error-for="title"></span>
+                    </label>
+                    <label>
+                        &gt; discord webhook (необов'язково, бачите лише ви й адмін)
+                        <input name="discord_webhook"
+                               maxlength="255"
+                               placeholder="https://discord.com/api/webhooks/..."
+                               autocomplete="off">
+                        <span class="field-error" data-error-for="discord_webhook"></span>
+                    </label>
+                    <label>
+                        &gt; старт
+                        <input name="start" type="datetime-local" required>
+                        <span class="field-error" data-error-for="start"></span>
+                    </label>
+                    <label>
+                        &gt; кінець
+                        <input name="end" type="datetime-local" required>
+                        <span class="field-error" data-error-for="end"></span>
+                    </label>
+                    <label class="wide">
+                        &gt; опис
+                        <textarea name="description" rows="2"></textarea>
+                        <span class="field-error" data-error-for="description"></span>
+                    </label>
+                    <button type="submit" class="wide">ЗАПУСТИТИ ЗМАГАННЯ</button>
+                </form>
+            </section>
+            <p id="login-hint" class="hint" hidden>
+                Хочете провести свій CTF? <a href="login.html?next=events.html">Увійдіть</a> — анонімні організатори бувають лише в даркнеті.
+            </p>
+            <footer class="footer">
+                <p id="opsec"></p>
+            </footer>
+        </main>
+        <script src="config.js"></script>
+        <script src="common.js"></script>
+        <script src="events.js"></script>
+    </body>
+</html>

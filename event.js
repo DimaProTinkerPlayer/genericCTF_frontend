@@ -245,11 +245,43 @@ document.getElementById("delete-event").addEventListener("click", async () => {
   }
 });
 
+// дострокове завершення: кінець через 10 секунд, а не «зараз» —
+// бекенд відхиляє end у минулому, а поки запит дійде, «зараз» уже минуло б
+const FINISH_DELAY_MS = 10_000;
+
+document.getElementById("finish-event").addEventListener("click", async () => {
+  if (!confirm(`Завершити «${ctf.title}» за 10 секунд? Після цього змагання вже не змінити.`)) return;
+  const end = new Date(Date.now() + FINISH_DELAY_MS).toISOString();
+  print(`PATCH /events/${eventId}/ end`);
+  try {
+    ctf = await api(`/events/${eventId}/`, {
+      method: "PATCH",
+      body: {
+        end
+      }
+    });
+    print("Таймер самознищення запущено: 10 секунд. Хто не встиг — той не встиг.", "warn");
+    renderHeader();
+    fillEditForm();
+    refreshManageButtons();
+  } catch (error) {
+    print(errorText(error), "err");
+  }
+});
+
+function refreshManageButtons() {
+  const phase = eventPhase(ctf).key;
+  // після старту бекенд не дає видалити змагання (409): його розв'язки вже в скорборді
+  document.getElementById("delete-event").disabled = phase !== "soon";
+  // достроково завершити можна лише змагання, що йде, і лише якщо до кінця більше 10 секунд
+  document.getElementById("finish-event").disabled =
+    phase !== "live" || Date.parse(ctf.end) - Date.now() <= FINISH_DELAY_MS;
+}
+
 /* ---------- start ---------- */
 
 async function refreshAll() {
-  // після старту бекенд не дає видалити змагання (409): його розв'язки вже в скорборді
-  document.getElementById("delete-event").disabled = hasStarted();
+  refreshManageButtons();
   await loadChallenges();
   await Promise.all([loadScoreboard(), canManage() ? loadCandidates() : null]);
 }

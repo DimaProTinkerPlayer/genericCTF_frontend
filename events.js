@@ -85,8 +85,14 @@ eventForm.addEventListener("submit", async (submitEvent) => {
 async function start() {
   showFlash();
   const me = await initNav();
-  document.getElementById("create").hidden = !me;
-  document.getElementById("login-hint").hidden = Boolean(me);
+  // створювати змагання може лише організатор або адмін (бекенд інакше дасть 403)
+  const canOrganize = Boolean(me) && (me.role === "organizer" || me.is_staff);
+  document.getElementById("create").hidden = !canOrganize;
+  const hint = document.getElementById("login-hint");
+  hint.hidden = canOrganize;
+  if (me && !canOrganize) {
+    hint.textContent = "Хочете провести свій CTF? Роль організатора видає Рада анонімусів (адмін). Хабарі не приймаємо.";
+  }
   await loadEvents();
   setInterval(tick, 1000);
 }
